@@ -12,6 +12,7 @@ sources: ["https://martinfowler.com/bliki/InversionOfControl.html", "https://gam
 concepts: [gof-patterns, programmatic-tx]
 importance: 2
 links: [{to: "tx-02", kind: RELATED}]
+refs: ["유키 히로시, JAVA 언어로 배우는 디자인 패턴 입문 3판(영진닷컴, 2022), Part 3 Template Method: 상위 클래스가 처리 뼈대를, 하위 클래스가 구체 처리를 정함, pp.74~75, 81"]
 ---
 **모범 답변 (30~60초)**
 템플릿 메서드는 상위 클래스가 처리 흐름을 정하고 서브클래스가 일부 단계를 오버라이드해 채우는 패턴이고, Fowler는 이를 제어의 역전의 쉬운 예로 듭니다. 그런데 `JdbcTemplate`과 `TransactionTemplate`은 서브클래스가 아니라 콜백 객체를 넘기는 방식입니다. 스프링 문서는 이 템플릿들이 자원 획득과 해제 같은 반복 흐름을 맡고 개발자는 콜백 인터페이스만 구현하면 되며, `JdbcTemplate`은 서브클래싱할 필요가 없다고 합니다. 반대로 `AbstractPlatformTransactionManager`는 서브클래스가 구현할 템플릿 메서드를 두는 상속 방식입니다.
